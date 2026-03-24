@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background: transparent;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="avatarCanvas"></canvas>
+    <script src="avatar_controller.js"></script>
+    <script>
+        // Initialize avatar in iframe
+        const avatar = new SignAvatar('avatarCanvas', {
+            width: 300,
+            height: 450,
+            backgroundColor: 'transparent'
+        });
+        
+        // Listen for messages from parent
+        window.addEventListener('message', (event) => {
+            if (event.data.action === 'animateSign') {
+                avatar.animateSign(event.data.sign);
+            } else if (event.data.action === 'animateText') {
+                avatar.animateText(event.data.text);
+            }
+        });
+    </script>
+</body>
+</html>
+

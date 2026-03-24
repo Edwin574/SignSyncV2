@@ -1,0 +1,99 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+venv/
+env/
+ENV/
+*.egg-info/
+dist/
+build/
+.venv/
+
+# Data and Models
+data/
+models/
+*.h5
+*.pkl
+*.joblib
+*.ckpt
+
+# Database files
+*.sql
+*.db
+*.sqlite
+*.sqlite3
+
+# Image files (debug/test outputs)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
+*.bmp
+
+# AWS
+.aws/
+*.pem
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.code-workspace
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Frontend build
+frontend/build/
+frontend/.next/
+
+# Extension build
+extension/dist/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Temporary/cache files
+*.tmp
+*.temp
+*.cache
+*.swp
+~*
+
+# Nested git repositories
+.git/
+.gitmodules
+
+
+
+
+
+
+

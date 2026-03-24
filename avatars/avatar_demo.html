@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SignSync Avatar Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .avatar-container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .controls {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            flex: 1;
+            min-width: 300px;
+        }
+        canvas {
+            border: 2px solid #ddd;
+            border-radius: 4px;
+            display: block;
+        }
+        button {
+            background-color: #4a90e2;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 5px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        button:hover {
+            background-color: #357abd;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .sign-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        h2 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+<body>
+    <h1>SignSync Avatar Demo</h1>
+    <p>This demo shows the avatar animation system for text-to-sign language conversion.</p>
+    
+    <div class="container">
+        <div class="avatar-container">
+            <h2>Avatar</h2>
+            <canvas id="avatarCanvas"></canvas>
+        </div>
+        
+        <div class="controls">
+            <h2>Controls</h2>
+            
+            <div>
+                <label>Enter text to animate:</label>
+                <input type="text" id="textInput" placeholder="e.g., hello thanks yes" />
+                <button onclick="animateText()">Animate Text</button>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <label>Or select a sign:</label>
+                <div class="sign-buttons" id="signButtons"></div>
+            </div>
+            
+            <div style="margin-top: 20px;">
+                <p><strong>Available signs:</strong></p>
+                <p id="availableSigns"></p>
+            </div>
+        </div>
+    </div>
+    
+    <script src="avatar_controller.js"></script>
+    <script>
+        // Initialize avatar
+        const avatar = new SignAvatar('avatarCanvas', {
+            width: 400,
+            height: 600,
+            backgroundColor: '#f0f0f0'
+        });
+        
+        // Populate sign buttons
+        const signButtons = document.getElementById('signButtons');
+        const availableSigns = avatar.getAvailableSigns();
+        const availableSignsDisplay = document.getElementById('availableSigns');
+        availableSignsDisplay.textContent = availableSigns.join(', ');
+        
+        availableSigns.forEach(sign => {
+            const button = document.createElement('button');
+            button.textContent = sign.charAt(0).toUpperCase() + sign.slice(1);
+            button.onclick = () => animateSign(sign);
+            signButtons.appendChild(button);
+        });
+        
+        function animateSign(signName) {
+            avatar.animateSign(signName);
+        }
+        
+        async function animateText() {
+            const textInput = document.getElementById('textInput');
+            const text = textInput.value.trim();
+            
+            if (!text) {
+                alert('Please enter some text');
+                return;
+            }
+            
+            await avatar.animateText(text);
+        }
+        
+        // Allow Enter key to trigger animation
+        document.getElementById('textInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                animateText();
+            }
+        });
+    </script>
+</body>
+</html>
+
+
+
+
+
+
+

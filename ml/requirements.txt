@@ -1,0 +1,13 @@
+numpy>=1.26
+pandas>=2.2
+mediapipe>=0.10
+torch>=2.2
+torchvision>=0.17
+torchaudio>=2.2
+tqdm>=4.66
+scikit-learn>=1.5
+matplotlib>=3.8
+pympi-ling>=1.70
+onnx>=1.16
+onnxruntime>=1.18
+tensorflow>=2.16

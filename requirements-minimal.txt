@@ -1,0 +1,32 @@
+# Minimal requirements for SignSync (without TensorFlow for faster install)
+# Use this if you just want to test the API with existing models
+
+# Core dependencies
+opencv-python>=4.8.0
+cvzone>=1.5.0
+numpy>=1.24.0,<2.0.0
+pillow>=10.0.0
+
+# Backend API
+fastapi>=0.100.0
+uvicorn[standard]>=0.23.0
+python-multipart>=0.0.6
+pydantic>=2.0.0
+python-dotenv>=1.0.0
+
+# Utilities
+requests>=2.31.0
+
+# Existing backend
+flask>=3.0.0
+flask-cors>=4.0.0
+
+# Note: Install TensorFlow separately if you need to train models:
+# pip install tensorflow>=2.15.0 keras>=2.15.0
+
+
+
+
+
+
+

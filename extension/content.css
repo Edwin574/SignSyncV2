@@ -1,0 +1,100 @@
+/* SignSync Extension Styles */
+
+#signsync-captions {
+    position: fixed;
+    z-index: 10000;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    font-family: Arial, sans-serif;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    max-width: 80%;
+    word-wrap: break-word;
+    pointer-events: none;
+    user-select: none;
+}
+
+/* Position variants */
+.signsync-caption-top {
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.signsync-caption-bottom {
+    bottom: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.signsync-caption-center {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Size variants */
+.signsync-size-small {
+    font-size: 18px;
+    padding: 10px 15px;
+}
+
+.signsync-size-medium {
+    font-size: 24px;
+    padding: 15px 20px;
+}
+
+.signsync-size-large {
+    font-size: 32px;
+    padding: 20px 25px;
+}
+
+.signsync-size-xlarge {
+    font-size: 40px;
+    padding: 25px 30px;
+}
+
+.signsync-current {
+    font-size: 1.2em;
+    margin-bottom: 5px;
+}
+
+.signsync-sentence {
+    font-size: 0.9em;
+    opacity: 0.9;
+    font-weight: normal;
+}
+
+/* Avatar container */
+#signsync-avatar {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    pointer-events: none;
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    #signsync-captions {
+        background: black;
+        border: 2px solid white;
+    }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+    #signsync-captions {
+        transition: none;
+    }
+}
+
+
+
+
+
+
+
